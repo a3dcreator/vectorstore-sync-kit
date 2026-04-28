@@ -1,0 +1,50 @@
+{
+  "kb_name": "example-kb",
+  "kb_version": 1,
+  "vector_store": {
+    "provider": "pinecone",
+    "default_namespace": "products",
+    "recommended_embedding_model": "text-embedding-3-small",
+    "recommended_text_metadata_key": "text",
+    "recommended_page_content_key": "page_content"
+  },
+  "chunks": [
+    {
+      "id": "product_candleHolder_long_parametric_odd",
+      "namespace": "products",
+      "path": "KB/products/candleholder_long_odd.md",
+      "content_type": "product_chunk",
+      "tags": ["cnc", "gcode", "parametric", "candleHolder", "odd_holes"],
+      "source": {
+        "format": "gcode",
+        "units": "inch"
+      },
+      "pinecone_metadata": {
+        "kb_name": "example-kb",
+        "doc_type": "product",
+        "product": "candleHolder",
+        "variant": "longCandleHolder",
+        "subvariant": "odd_hole_count"
+      }
+    },
+    {
+      "id": "product_candleHolder_long_parametric_even",
+      "namespace": "products",
+      "path": "KB/products/candleholder_long_even.md",
+      "content_type": "product_chunk",
+      "tags": ["cnc", "gcode", "parametric", "candleHolder", "even_holes"],
+      "source": {
+        "format": "gcode",
+        "units": "inch"
+      },
+      "pinecone_metadata": {
+        "kb_name": "example-kb",
+        "doc_type": "product",
+        "product": "candleHolder",
+        "variant": "longCandleHolder",
+        "subvariant": "even_hole_count"
+      }
+    }
+  ]
+}
+
