@@ -45,6 +45,7 @@ def query_namespace(
     embedding_model: str = "text-embedding-3-small",
     top_k: int = 8,
     include_metadata: bool = True,
+    metadata_filter: Mapping[str, Any] | dict[str, Any] | None = None,
 ) -> QueryResult:
     """
     Query a Pinecone namespace using an embedded natural-language question.
@@ -67,17 +68,23 @@ def query_namespace(
         Number of matches to return.
     include_metadata:
         Whether to include vector metadata.
+    metadata_filter:
+        Optional Pinecone metadata filter dict (e.g. ``{"story_id": {"$eq": 5}}``).
+        Omit to search the whole namespace.
     """
     openai_client = make_openai_client(openai_api_key)
     index = make_pinecone_index(api_key=pinecone_api_key, index_name=pinecone_index)
 
     q = embed_text(client=openai_client, model=embedding_model, text=question)
-    resp = index.query(
-        namespace=namespace,
-        vector=q.vector,
-        top_k=top_k,
-        include_metadata=include_metadata,
-    )
+    query_kwargs: dict[str, Any] = {
+        "namespace": namespace,
+        "vector": q.vector,
+        "top_k": top_k,
+        "include_metadata": include_metadata,
+    }
+    if metadata_filter:
+        query_kwargs["filter"] = dict(metadata_filter)
+    resp = index.query(**query_kwargs)
 
     matches_raw = getattr(resp, "matches", None)
     if matches_raw is None and isinstance(resp, dict):

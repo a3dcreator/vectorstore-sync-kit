@@ -12,13 +12,16 @@ This repo is intentionally framework-agnostic (no Django/LangChain required).
 """
 
 from .manifest import Manifest, ManifestChunk
-from .sync import sync_manifest
 from .query import query_namespace
+from .runtime_upsert import RuntimeUpsertChunk, upsert_runtime_chunks
+from .sync import sync_manifest
 
 __all__ = [
     "Manifest",
     "ManifestChunk",
+    "RuntimeUpsertChunk",
     "sync_manifest",
+    "upsert_runtime_chunks",
     "query_namespace",
 ]
 

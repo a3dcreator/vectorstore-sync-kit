@@ -33,6 +33,30 @@ Query:
 vssync query --namespace products --question "even number of candle holes spacing"
 ```
 
+## Runtime upsert (no manifest)
+
+For event-driven indexing (e.g. app telemetry), use incremental upsert:
+
+```python
+from vectorstore_sync_kit import RuntimeUpsertChunk, upsert_runtime_chunks
+
+upsert_runtime_chunks(
+    chunks=[
+        RuntimeUpsertChunk(
+            vector_id="stable-id-1",
+            text="… body to embed …",
+            metadata={"story_id": 1, "user_id": 2, "product": "directorpro"},
+        )
+    ],
+    openai_api_key="…",
+    pinecone_api_key="…",
+    pinecone_index="…",
+    namespace="directorpro",
+)
+```
+
+`query_namespace` supports optional `metadata_filter` (Pinecone filter dict) for scoped search.
+
 ## Manifest conventions
 
 The embedding input is the **chunk Markdown body** (frontmatter is metadata).
