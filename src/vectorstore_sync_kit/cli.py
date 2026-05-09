@@ -76,6 +76,11 @@ def main(argv: list[str] | None = None) -> int:
             f"Synced {stats.vectors_upserted} vectors "
             f"to index='{stats.index_name}' namespace='{stats.namespace}' "
             f"model='{stats.embedding_model}'"
+            + (
+                f" dimensions={stats.embedding_dimensions}"
+                if getattr(stats, "embedding_dimensions", None) is not None
+                else ""
+            )
         )
         return 0
 

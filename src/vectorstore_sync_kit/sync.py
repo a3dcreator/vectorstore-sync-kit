@@ -34,6 +34,7 @@ class SyncStats:
     namespace: str
     index_name: str
     embedding_model: str
+    embedding_dimensions: int | None
 
 
 def sync_manifest(
@@ -44,6 +45,7 @@ def sync_manifest(
     pinecone_index: str,
     namespace: str | None = None,
     embedding_model: str | None = None,
+    embedding_dimensions: int | None = None,
     batch_size: int = 100,
     delete_all_first: bool = False,
     root_dir: str | Path | None = None,
@@ -67,6 +69,9 @@ def sync_manifest(
     embedding_model:
         Embedding model override. If None, uses manifest vector_store recommended_embedding_model
         (default: "text-embedding-3-small").
+    embedding_dimensions:
+        Optional Matryoshka embedding dimension override. If None, uses manifest
+        ``vector_store.recommended_embedding_dimensions`` when present.
     batch_size:
         Upsert batch size.
     delete_all_first:
@@ -88,6 +93,10 @@ def sync_manifest(
         embedding_model
         or str(manifest.vector_store.get("recommended_embedding_model") or "text-embedding-3-small")
     )
+    dim_raw = manifest.vector_store.get("recommended_embedding_dimensions")
+    embedding_dimensions_resolved: int | None = embedding_dimensions
+    if embedding_dimensions_resolved is None and dim_raw is not None and str(dim_raw).strip() != "":
+        embedding_dimensions_resolved = int(dim_raw)
 
     openai_client = make_openai_client(openai_api_key)
     index = make_pinecone_index(api_key=pinecone_api_key, index_name=pinecone_index)
@@ -116,7 +125,12 @@ def sync_manifest(
         nonlocal vectors_upserted, pending_ids, pending_texts, pending_meta
         if not pending_ids:
             return
-        vectors = embed_texts(client=openai_client, model=embedding_model, texts=pending_texts)
+        vectors = embed_texts(
+            client=openai_client,
+            model=embedding_model,
+            texts=pending_texts,
+            dimensions=embedding_dimensions_resolved,
+        )
         upsert_payload = []
         for vid, vec, meta in zip(pending_ids, vectors, pending_meta, strict=True):
             upsert_payload.append({"id": vid, "values": vec, "metadata": meta})
@@ -169,5 +183,6 @@ def sync_manifest(
         namespace=ns,
         index_name=pinecone_index,
         embedding_model=embedding_model,
+        embedding_dimensions=embedding_dimensions_resolved,
     )
 

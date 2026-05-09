@@ -38,6 +38,7 @@ def upsert_runtime_chunks(
     pinecone_index: str,
     namespace: str,
     embedding_model: str = "text-embedding-3-small",
+    dimensions: int | None = None,
     batch_size: int = 100,
 ) -> int:
     """
@@ -53,6 +54,7 @@ def upsert_runtime_chunks(
         pinecone_index: Index name.
         namespace: Target namespace.
         embedding_model: Embedding model id.
+        dimensions: Optional Matryoshka embedding dimension (same value used at query time).
         batch_size: Embedding / upsert batch size.
 
     Returns:
@@ -92,7 +94,12 @@ def upsert_runtime_chunks(
         nonlocal vectors_upserted, pending_ids, pending_texts, pending_meta
         if not pending_ids:
             return
-        vectors = embed_texts(client=openai_client, model=embedding_model, texts=pending_texts)
+        vectors = embed_texts(
+            client=openai_client,
+            model=embedding_model,
+            texts=pending_texts,
+            dimensions=dimensions,
+        )
         upsert_payload = []
         for vid, vec, meta in zip(pending_ids, vectors, pending_meta, strict=True):
             upsert_payload.append({"id": vid, "values": vec, "metadata": meta})

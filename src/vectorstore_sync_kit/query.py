@@ -9,6 +9,7 @@ This module provides a small, reusable `query_namespace` function:
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -32,6 +33,7 @@ class QueryResult:
     namespace: str
     index_name: str
     embedding_model: str
+    embedding_dimensions: int | None
     matches: list[QueryMatch]
 
 
@@ -43,6 +45,7 @@ def query_namespace(
     pinecone_index: str,
     namespace: str,
     embedding_model: str = "text-embedding-3-small",
+    dimensions: int | None = None,
     top_k: int = 8,
     include_metadata: bool = True,
     metadata_filter: Mapping[str, Any] | dict[str, Any] | None = None,
@@ -64,6 +67,8 @@ def query_namespace(
         Pinecone namespace.
     embedding_model:
         Embedding model to use.
+    dimensions:
+        Optional Matryoshka embedding dimension (must match vectors stored in the namespace).
     top_k:
         Number of matches to return.
     include_metadata:
@@ -75,7 +80,7 @@ def query_namespace(
     openai_client = make_openai_client(openai_api_key)
     index = make_pinecone_index(api_key=pinecone_api_key, index_name=pinecone_index)
 
-    q = embed_text(client=openai_client, model=embedding_model, text=question)
+    q = embed_text(client=openai_client, model=embedding_model, text=question, dimensions=dimensions)
     query_kwargs: dict[str, Any] = {
         "namespace": namespace,
         "vector": q.vector,
@@ -107,6 +112,7 @@ def query_namespace(
         namespace=namespace,
         index_name=pinecone_index,
         embedding_model=embedding_model,
+        embedding_dimensions=dimensions,
         matches=matches,
     )
 
