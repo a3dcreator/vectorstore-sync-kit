@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vectorstore-sync-kit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Reusable tools for indexing and querying content in Pinecone (and other vector stores later)."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -23,6 +23,7 @@ from .clients import make_openai_client, make_pinecone_index
 from .embeddings import embed_texts
 from .manifest import Manifest
 from .markdown_chunk import load_markdown_chunk
+from .metadata_limits import fit_metadata_within_limit
 
 
 @dataclass(frozen=True)
@@ -167,6 +168,7 @@ def sync_manifest(
         meta["page_content"] = text
         meta["chunk_id"] = chunk.id
         meta["kb_name"] = meta.get("kb_name") or manifest.kb_name
+        meta = fit_metadata_within_limit(meta)
 
         pending_ids.append(chunk.id)
         pending_texts.append(text)

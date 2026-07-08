@@ -12,6 +12,7 @@ from typing import Any
 
 from .clients import make_openai_client, make_pinecone_index
 from .embeddings import embed_texts
+from .metadata_limits import fit_metadata_within_limit
 
 
 @dataclass(frozen=True)
@@ -121,6 +122,7 @@ def upsert_runtime_chunks(
         meta["text"] = text
         meta["page_content"] = text
         meta["chunk_id"] = vid
+        meta = fit_metadata_within_limit(meta)
 
         pending_ids.append(vid)
         pending_texts.append(text)
