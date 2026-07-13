@@ -48,7 +48,7 @@ def query_namespace(
     dimensions: int | None = None,
     top_k: int = 8,
     include_metadata: bool = True,
-    metadata_filter: Mapping[str, Any] | dict[str, Any] | None = None,
+    metadata_filter: dict[str, Any] | None = None,
 ) -> QueryResult:
     """
     Query a Pinecone namespace using an embedded natural-language question.

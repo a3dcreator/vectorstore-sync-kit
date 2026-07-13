@@ -1,0 +1,27 @@
+# Copy to targets.yaml (or set VECTOR_SYNC_TARGETS_PATH) and edit for your indexes.
+# Secrets stay in environment variables — never put API keys here.
+
+environment: development
+read_only: true
+
+targets:
+  example_kb:
+    index_name: your-pinecone-index
+    allowed_namespaces:
+      - products
+    embedding_model: text-embedding-3-small
+    permissions:
+      read: true
+      write: false
+    description: Example knowledgebase (products namespace)
+
+  # director_pro:
+  #   index_name: director-pro-knowledge
+  #   allowed_namespaces:
+  #     - production
+  #     - development
+  #   embedding_model: text-embedding-3-small
+  #   permissions:
+  #     read: true
+  #     write: true
+  #   description: Director Pro runtime / KB namespaces

@@ -23,9 +23,13 @@ dev = [
   "ruff>=0.6.0",
   "pytest>=8.0.0",
 ]
+mcp = [
+  "mcp>=1.0.0",
+]
 
 [project.scripts]
 vssync = "vectorstore_sync_kit.cli:main"
+vectorstore-sync-mcp = "vectorstore_sync_kit.mcp.server:main"
 
 [tool.ruff]
 line-length = 100

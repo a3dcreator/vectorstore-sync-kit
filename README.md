@@ -57,6 +57,24 @@ upsert_runtime_chunks(
 
 `query_namespace` supports optional `metadata_filter` (Pinecone filter dict) for scoped search.
 
+## MCP server (Phase 1 — read-only)
+
+Expose status, target allowlist, dry-run previews, and query over MCP:
+
+```powershell
+pip install -e ".[mcp]"
+Copy-Item config\targets.example.yaml config\targets.yaml
+
+# Cursor / local (stdio)
+vectorstore-sync-mcp
+
+# ChatGPT (HTTP) — then: ngrok http 8765
+# Requires VECTOR_SYNC_MCP_TOKEN in .env
+python scripts\run_mcp.py --transport streamable-http --port 8765
+```
+
+See [docs/MCP_SETUP.md](docs/MCP_SETUP.md) for Cursor and ChatGPT connector steps. Write tools (upsert/delete) are not registered yet.
+
 ## Manifest conventions
 
 The embedding input is the **chunk Markdown body** (frontmatter is metadata).
